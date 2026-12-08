@@ -26,11 +26,20 @@ app.use('/api/user', userRouter)
 app.use('/api/owner', ownerRouter)
 app.use('/api/bookings', bookingRouter)
 
+async function main() {
+    await mongoose.connect(uri);
+}
+
+main()
+    .then(() => {
+        console.log("Connected to DB");
+    })
+    .catch((err) => {
+        console.log("Database connection error:", err);
+    });
 
 app.listen(PORT, () => {
   console.log(`Server is listening to port ${PORT}`);
-  mongoose.connect(uri);
-  console.log("DB CONNECTED");
 });
 
 // app.listen(PORT, ()=>console.log(`Server runnig on port ${PORT}`))
